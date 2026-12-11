@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bar El Chozo · Raciones en Pozuelo Pueblo</title>
-<meta name="description" content="Bar El Chozo, en Pozuelo Pueblo (C/ Sagunto). Raciones caseras, picapollo, chicharrón con yuca, gambas al ajillo y entrecot. Abierto todos los días.">
+<title>Bar Más El Chozo · Raciones en Pozuelo Pueblo</title>
+<meta name="description" content="Bar Más El Chozo, en Pozuelo Pueblo (C/ Sagunto, 8). Raciones caseras, picapollo, chicharrón con yuca, gambas al ajillo y entrecot. Abierto todos los días.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1d1410">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -12,9 +12,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BarOrPub","name":"Bar El Chozo","alternateName":"Bar Más El Chozo",
-"address":{"@type":"PostalAddress","streetAddress":"Calle Sagunto, 10","addressLocality":"Pozuelo de Alarcón","postalCode":"28223","addressRegion":"Madrid","addressCountry":"ES"},
-"telephone":"+34602396018","servesCuisine":["Raciones","Comida casera","Dominicana"],"priceRange":"€",
+{"@context":"https://schema.org","@type":"BarOrPub","name":"Bar Más El Chozo",
+"address":{"@type":"PostalAddress","streetAddress":"Calle Sagunto, 8","addressLocality":"Pozuelo de Alarcón","postalCode":"28223","addressRegion":"Madrid","addressCountry":"ES"},
+"telephone":"+34602396018","servesCuisine":["Raciones","Comida casera","Dominicana"],"priceRange":"€","hasMap":"https://www.google.com/maps/search/?api=1&query=Bar+M%C3%A1s+El+Chozo&query_place_id=ChIJrwQssEiHQQ0RxtmXl_2SW9Y",
 "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:30","closes":"02:00"}],
 "aggregateRating":{"@type":"AggregateRating","ratingValue":"4.7","reviewCount":"33"}}
 </script>
@@ -37,7 +37,14 @@ h1,h2,h3{font-family:"Alfa Slab One",serif;font-weight:400;line-height:1.05;lett
 .top nav{display:flex;gap:22px;font-size:14px;font-weight:500}
 .top nav a{text-decoration:none;opacity:.85}.top nav a:hover{opacity:1;color:var(--gold)}
 .top .call{background:var(--red);padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
-@media(max-width:760px){.top nav{display:none}}
+@media(max-width:760px){.top nav{display:none}
+.logo{font-size:17px}.top .call{padding:7px 11px;font-size:13px}
+section{padding:60px 0}
+.btns .btn{flex:1 1 auto;justify-content:center}
+.hours td{padding:8px 0;vertical-align:top}
+.madr{display:block}
+.map,.map iframe{min-height:300px}}
+@media(max-width:380px){.top .call .num{display:none}}
 
 /* hero */
 .hero{background:radial-gradient(ellipse at 80% 0%,#4a2a1c 0,transparent 60%),var(--wood);color:var(--cream);position:relative;overflow:hidden}
@@ -57,15 +64,12 @@ h1,h2,h3{font-family:"Alfa Slab One",serif;font-weight:400;line-height:1.05;lett
 .b-wa{background:var(--wa);color:#fff}.b-red{background:var(--red);color:#fff}.b-ghost{border:2px solid rgba(255,255,255,.25);color:var(--cream)}
 .rating{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:14px;opacity:.9}
 .stars{color:var(--gold);letter-spacing:2px;font-size:18px}
-.photo-stack{position:relative;height:440px}
-.pol{position:absolute;background:var(--paper);padding:10px 10px 38px;border-radius:4px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
-.pol img{width:100%;height:100%;object-fit:cover;border-radius:2px}
-.pol .cap{position:absolute;bottom:6px;left:0;right:0;text-align:center;color:var(--ink);font-size:22px}
-.p1{width:300px;height:330px;right:20px;top:0;transform:rotate(4deg);z-index:2}
-.p1 img{height:282px}
-.p2{width:260px;height:250px;left:0;bottom:0;transform:rotate(-6deg)}
-.p2 img{height:202px}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding:40px 0 56px}.photo-stack{height:360px;max-width:420px}.p1{width:240px;height:270px}.p1 img{height:222px}.p2{width:210px;height:210px}.p2 img{height:162px}}
+.photo-stack{display:flex;justify-content:center;align-items:center}
+.pol{background:var(--paper);padding:10px 10px 40px;border-radius:4px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.pol img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:2px}
+.pol .cap{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:var(--mut);font-size:13px;font-weight:600;letter-spacing:.3px}
+.p1{position:relative;width:min(320px,100%);transform:rotate(3deg)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding:40px 0 56px}.photo-stack{padding:6px 0 4px}.p1{width:min(250px,70vw)}}
 
 /* sections */
 section{padding:84px 0}
@@ -77,31 +81,41 @@ section{padding:84px 0}
 /* carta */
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:420px){.grid{gap:12px}}
-.dish{background:var(--paper);border-radius:18px;padding:18px;border:1px solid #ecdcc4;display:flex;flex-direction:column;gap:12px;position:relative}
-.dish img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+@media(max-width:560px){.grid{grid-template-columns:1fr;gap:12px}.dish{padding:18px}}
+.dish{background:var(--paper);border-radius:18px;padding:22px 20px 20px;border:1px solid #ecdcc4;border-top:4px solid var(--red);display:flex;flex-direction:column;gap:10px;position:relative}
 .dish h3{font-size:20px}
 .dish p{font-size:14px;color:var(--mut);flex:1}
-.tag{position:absolute;top:26px;left:26px;background:var(--gold);color:var(--ink);font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.5px}
+.tag{align-self:flex-start;background:var(--gold);color:var(--ink);font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.5px}
 .tag.r{background:var(--red);color:#fff}
-.price{font-weight:700;color:var(--red2);font-size:14px}
+.price{font-weight:700;color:var(--wa);font-size:14px;text-decoration:none;margin-top:4px}
+.price:hover{text-decoration:underline}
 .note{margin-top:22px;font-size:14px;color:var(--mut)}
 
 /* cartel */
 .cartel{background:var(--wood2);color:var(--cream)}
 .cartel .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.cartel img{border-radius:6px;transform:rotate(-1.5deg);box-shadow:0 20px 50px rgba(0,0,0,.5);border:8px solid #fff}
+.board{background:var(--paper);color:var(--ink);border-radius:14px;padding:30px 28px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.board-h{font-family:"Alfa Slab One",serif;font-size:22px;color:var(--red);line-height:1.15}
+.board-s{margin:6px 0 18px;color:var(--mut);font-weight:600}
+.board ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.board li{padding:10px 0;border-bottom:1px dashed #e2cfb4;font-weight:600;font-size:16px}
+.board-f{margin-top:18px;font-size:14px;color:var(--mut)}
+.board-f a{color:var(--red2);font-weight:700;text-decoration:none}
+@media(max-width:420px){.board{padding:24px 20px}.board ul{grid-template-columns:1fr}}
 .cartel h2{font-size:clamp(32px,4.4vw,48px);margin:10px 0 16px}
 .cartel .kicker{color:var(--gold)}
 .cartel ul{list-style:none;display:grid;gap:14px;margin-top:20px}
 .cartel li{display:flex;gap:14px;align-items:flex-start}
 .cartel li b{display:block;font-size:17px}
 .cartel li span{opacity:.8;font-size:15px}
-.ico{flex:none;width:42px;height:42px;border-radius:12px;background:rgba(243,181,28,.14);display:grid;place-items:center;font-size:21px}
+.ico{flex:none;width:42px;height:42px;border-radius:12px;background:rgba(243,181,28,.14);display:grid;place-items:center}
+.ico svg{width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:860px){.cartel .wrap{grid-template-columns:1fr}}
 
 /* reseñas */
-.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.revs{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.gmore{display:inline-block;margin-top:22px;font-weight:700;color:var(--red2);text-decoration:none}
+.gmore:hover{text-decoration:underline}
 @media(max-width:860px){.revs{grid-template-columns:1fr}}
 .rev{background:var(--paper);border-radius:18px;padding:24px;border:1px solid #ecdcc4}
 .rev .stars{font-size:15px}
@@ -119,6 +133,7 @@ section{padding:84px 0}
 .hours{width:100%;border-collapse:collapse;font-size:15px}
 .hours td{padding:7px 0;border-bottom:1px dashed #e7d6bd}
 .hours td:last-child{text-align:right;font-weight:600}
+.madr{font-weight:400;color:var(--mut);font-size:13px;white-space:nowrap}
 .hours tr.today td{color:var(--red);font-weight:700}
 .info{display:grid;gap:14px;margin-top:22px}
 .info a{text-decoration:none;font-weight:600}
@@ -137,9 +152,9 @@ footer a{color:var(--gold)}
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#">Bar <span>El Chozo</span></a>
+    <a class="logo" href="#">Bar Más <span>El Chozo</span></a>
     <nav><a href="#carta">Carta</a><a href="#encargos">Encargos</a><a href="#opiniones">Opiniones</a><a href="#visitanos">Visítanos</a></nav>
-    <a class="call" href="tel:+34602396018">📞 602 39 60 18</a>
+    <a class="call" href="tel:+34602396018">Llamar<span class="num"> · 602 39 60 18</span></a>
   </div>
 </header>
 
@@ -147,7 +162,7 @@ footer a{color:var(--gold)}
   <div class="wrap">
     <div>
       <span class="badge"><i class="dot" id="dot"></i><span id="status">Abierto todos los días</span></span>
-      <h1>Bar <em>El Chozo</em></h1>
+      <h1>Bar Más <em>El Chozo</em></h1>
       <div class="slogan hand">La mejor atención y las mejores raciones</div>
       <p class="lead">Bar de toda la vida en Pozuelo Pueblo. Raciones caseras y generosas, picapollo y chicharrón con yuca, botellines bien fríos y el fútbol en la tele. Y José, que te atiende como en casa.</p>
       <div class="btns">
@@ -158,9 +173,8 @@ footer a{color:var(--gold)}
       </div>
       <div class="rating"><span class="stars">★★★★★</span><span><b>4,7</b> en Google · 33 opiniones</span></div>
     </div>
-    <div class="photo-stack" aria-hidden="true">
-      <div class="pol p1"><img src="img/mesa.jpg" alt="" onerror="this.src='img/entrecot.jpg'"><span class="cap hand">raciones de verdad</span></div>
-      <div class="pol p2"><img src="img/picapollo.jpg" alt=""><span class="cap hand">¡el picapollo!</span></div>
+    <div class="photo-stack">
+      <figure class="pol p1"><img src="img/mesa.jpg" alt="Raciones servidas en una mesa del bar" width="428" height="760"><figcaption class="cap">Raciones para compartir</figcaption></figure>
     </div>
   </div>
 </section>
@@ -172,14 +186,14 @@ footer a{color:var(--gold)}
       <p>Raciones para compartir, de las que llenan la mesa. Lo de siempre, bien hecho.</p>
     </div>
     <div class="grid">
-      <article class="dish"><img src="img/picapollo.jpg" alt="Picapollo"><span class="tag r">De la casa</span><h3>Picapollo</h3><p>Pollo frito crujiente al estilo dominicano, con tostones de plátano.</p><span class="price">Consultar precio</span></article>
-      <article class="dish"><img src="img/chicharron.jpg" alt="Chicharrón con yuca"><span class="tag">Favorito</span><h3>Chicharrón con yuca</h3><p>Panceta frita dorada y crujiente, acompañada de yuca.</p><span class="price">Consultar precio</span></article>
-      <article class="dish"><img src="img/entrecot.jpg" alt="Entrecot de buey"><h3>Entrecot de buey</h3><p>A la plancha, con patatas. De los platos estrella del bar.</p><span class="price">Consultar precio</span></article>
-      <article class="dish"><img src="img/gambas-ajillo.jpg" alt="Gambas al ajillo"><h3>Gambas al ajillo</h3><p>En cazuela de barro, con su ajo y su guindilla. Pide pan para mojar.</p><span class="price">Consultar precio</span></article>
-      <article class="dish"><img src="img/gambon.jpg" alt="Gambón a la plancha"><h3>Gambón a la plancha</h3><p>Gambón abierto a la plancha, jugoso y con su punto de sal.</p><span class="price">Consultar precio</span></article>
-      <article class="dish"><img src="img/calamares.jpg" alt="Calamares"><h3>Calamares</h3><p>Anillas rebozadas al momento, con limón.</p><span class="price">Consultar precio</span></article>
-      <article class="dish"><img src="img/croquetas.jpg" alt="Croquetas de jamón"><h3>Croquetas de jamón</h3><p>Cremosas por dentro, crujientes por fuera.</p><span class="price">Consultar precio</span></article>
-      <article class="dish"><img src="img/arroz-bogavante.jpg" alt="Arroz con bogavante"><span class="tag r">Por encargo</span><h3>Arroz con bogavante</h3><p>Arroz caldoso con bogavante. Encárgalo con antelación.</p><span class="price">Consultar precio</span></article>
+      <article class="dish"><span class="tag r">De la casa</span><h3>Picapollo</h3><p>Pollo frito crujiente al estilo dominicano, con tostones de plátano.</p><a class="price" href="https://wa.me/34602396018?text=Hola%20Jos%C3%A9%2C%20%C2%BFqu%C3%A9%20precio%20tiene%20el%20picapollo%3F" target="_blank" rel="noopener">Consultar por WhatsApp →</a></article>
+      <article class="dish"><span class="tag">Favorito</span><h3>Chicharrón con yuca</h3><p>Panceta frita dorada y crujiente, acompañada de yuca.</p><a class="price" href="https://wa.me/34602396018?text=Hola%20Jos%C3%A9%2C%20%C2%BFqu%C3%A9%20precio%20tiene%20el%20chicharr%C3%B3n%20con%20yuca%3F" target="_blank" rel="noopener">Consultar por WhatsApp →</a></article>
+      <article class="dish"><h3>Entrecot de buey</h3><p>A la plancha, con patatas. De los platos estrella del bar.</p><a class="price" href="https://wa.me/34602396018?text=Hola%20Jos%C3%A9%2C%20%C2%BFqu%C3%A9%20precio%20tiene%20el%20entrecot%20de%20buey%3F" target="_blank" rel="noopener">Consultar por WhatsApp →</a></article>
+      <article class="dish"><h3>Gambas al ajillo</h3><p>En cazuela de barro, con su ajo y su guindilla. Pide pan para mojar.</p><a class="price" href="https://wa.me/34602396018?text=Hola%20Jos%C3%A9%2C%20%C2%BFqu%C3%A9%20precio%20tiene%20las%20gambas%20al%20ajillo%3F" target="_blank" rel="noopener">Consultar por WhatsApp →</a></article>
+      <article class="dish"><h3>Gambón a la plancha</h3><p>Gambón abierto a la plancha, jugoso y con su punto de sal.</p><a class="price" href="https://wa.me/34602396018?text=Hola%20Jos%C3%A9%2C%20%C2%BFqu%C3%A9%20precio%20tiene%20el%20gamb%C3%B3n%20a%20la%20plancha%3F" target="_blank" rel="noopener">Consultar por WhatsApp →</a></article>
+      <article class="dish"><h3>Calamares</h3><p>Anillas rebozadas al momento, con limón.</p><a class="price" href="https://wa.me/34602396018?text=Hola%20Jos%C3%A9%2C%20%C2%BFqu%C3%A9%20precio%20tiene%20los%20calamares%3F" target="_blank" rel="noopener">Consultar por WhatsApp →</a></article>
+      <article class="dish"><h3>Croquetas de jamón</h3><p>Cremosas por dentro, crujientes por fuera.</p><a class="price" href="https://wa.me/34602396018?text=Hola%20Jos%C3%A9%2C%20%C2%BFqu%C3%A9%20precio%20tiene%20las%20croquetas%20de%20jam%C3%B3n%3F" target="_blank" rel="noopener">Consultar por WhatsApp →</a></article>
+      <article class="dish"><span class="tag r">Por encargo</span><h3>Arroz con bogavante</h3><p>Arroz caldoso con bogavante. Encárgalo con antelación.</p><a class="price" href="https://wa.me/34602396018?text=Hola%20Jos%C3%A9%2C%20%C2%BFqu%C3%A9%20precio%20tiene%20el%20arroz%20con%20bogavante%3F" target="_blank" rel="noopener">Consultar por WhatsApp →</a></article>
     </div>
     <p class="note">También: papas al ajillo, aperitivo con cada consumición y desayunos desde las 9:30.</p>
   </div>
@@ -187,16 +201,26 @@ footer a{color:var(--gold)}
 
 <section class="cartel" id="encargos">
   <div class="wrap">
-    <img src="img/cartel.jpg" alt="Cartel de raciones del Bar El Chozo">
+    <div class="board">
+      <div class="board-h">Bar Más El Chozo · Pozuelo Pueblo</div>
+      <p class="board-s">La mejor atención y las mejores raciones</p>
+      <ul>
+        <li>Arroz con bogavante</li><li>Picapollo</li>
+        <li>Gambas al ajillo</li><li>Gambón a la plancha</li>
+        <li>Calamares</li><li>Croquetas de jamón</li>
+        <li>Chicharrón con yuca</li><li>Entrecot de buey</li>
+      </ul>
+      <div class="board-f">Encargos al <a href="tel:+34602396018">602 39 60 18</a> · Pregunta por José</div>
+    </div>
     <div>
       <div class="kicker">Encargos y planes</div>
       <h2>Pide lo que quieras, para el día que quieras</h2>
       <p>¿Cumpleaños, partido con los amigos o comida del domingo? Escríbele a José por WhatsApp y te lo deja preparado.</p>
       <ul>
-        <li><span class="ico">🦞</span><div><b>Arroz con bogavante</b><span>Por encargo, para compartir en la mesa.</span></div></li>
-        <li><span class="ico">⚽</span><div><b>Fútbol y buen ambiente</b><span>Para venir después del partido o a verlo aquí.</span></div></li>
-        <li><span class="ico">🍺</span><div><b>Cubos de botellines y caña</b><span>Botellines bien fríos a buen precio y cerveza de barril.</span></div></li>
-        <li><span class="ico">🥡</span><div><b>Para llevar</b><span>Encarga tus raciones y pásate a recogerlas.</span></div></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M7 7c0-1.5 1-2 1-3.5M12 7c0-1.5 1-2 1-3.5M17 7c0-1.5 1-2 1-3.5"/></svg></span><div><b>Arroz con bogavante</b><span>Por encargo, para compartir en la mesa.</span></div></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><div><b>Fútbol y buen ambiente</b><span>Para venir después del partido o a verlo aquí.</span></div></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h10v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M16 10h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2"/><path d="M6 7a3 3 0 0 1 5-2 3 3 0 0 1 5 2"/></svg></span><div><b>Cubos de botellines y caña</b><span>Botellines bien fríos a buen precio y cerveza de barril.</span></div></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><div><b>Para llevar</b><span>Encarga tus raciones y pásate a recogerlas.</span></div></li>
       </ul>
       <div class="btns"><a class="btn b-wa" href="https://wa.me/34602396018?text=Hola%20Jos%C3%A9%2C%20quer%C3%ADa%20encargar%20" target="_blank" rel="noopener">Hacer un encargo</a></div>
     </div>
@@ -212,8 +236,8 @@ footer a{color:var(--gold)}
     <div class="revs">
       <div class="rev"><span class="stars">★★★★★</span><q>Un trato excelente, raciones muy grandes. El mejor picapollo que he probado jamás.</q><small>Marta T.</small></div>
       <div class="rev"><span class="stars">★★★★★</span><q>El mejor bar de Pozuelo. Siempre venimos después de los partidos y nos lo pasamos genial.</q><small>Sebastián V.</small></div>
-      <div class="rev"><span class="stars">★★★★★</span><q>Raciones y aperitivos muy buenos, los botellines helados, como tiene que ser.</q><small>Cliente en Google</small></div>
     </div>
+    <a class="gmore" href="https://www.google.com/maps/search/?api=1&query=Bar+M%C3%A1s+El+Chozo&query_place_id=ChIJrwQssEiHQQ0RxtmXl_2SW9Y" target="_blank" rel="noopener">Ver las 33 opiniones en Google →</a>
   </div>
 </section>
 
@@ -226,19 +250,19 @@ footer a{color:var(--gold)}
         <h3>Horario</h3>
         <table class="hours" id="hours"></table>
         <div class="info">
-          <div>📍 <a href="https://www.google.com/maps/search/?api=1&query=Bar+M%C3%A1s+El+Chozo&query_place_id=ChIJrwQssEiHQQ0RxtmXl_2SW9Y" target="_blank" rel="noopener">C/ Sagunto, 10 · 28223 Pozuelo de Alarcón</a></div>
+          <div>📍 <a href="https://www.google.com/maps/search/?api=1&query=Bar+M%C3%A1s+El+Chozo&query_place_id=ChIJrwQssEiHQQ0RxtmXl_2SW9Y" target="_blank" rel="noopener">C/ Sagunto, 8 · 28223 Pozuelo de Alarcón</a></div>
           <div>📞 <a href="tel:+34602396018">602 39 60 18</a> (también WhatsApp)</div>
         </div>
       </div>
     </div>
-    <div class="map"><iframe loading="lazy" title="Mapa Bar El Chozo" src="https://maps.google.com/maps?q=Bar%20M%C3%A1s%20El%20Chozo%2C%20Calle%20Sagunto%2C%20Pozuelo%20de%20Alarc%C3%B3n&z=16&output=embed"></iframe></div>
+    <div class="map"><iframe loading="lazy" title="Mapa Bar Más El Chozo" src="https://maps.google.com/maps?q=Bar%20M%C3%A1s%20El%20Chozo%2C%20Calle%20Sagunto%208%2C%20Pozuelo%20de%20Alarc%C3%B3n&z=16&output=embed"></iframe></div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span>© Bar El Chozo · Pozuelo de Alarcón</span>
-    <span>Web de muestra hecha por <a href="https://lacedev.com" target="_blank" rel="noopener">Lace</a></span>
+    <span>© Bar Más El Chozo · C/ Sagunto, 8 · Pozuelo de Alarcón</span>
+    <span>Tel. y WhatsApp: <a href="tel:+34602396018">602 39 60 18</a></span>
   </div>
 </footer>
 
@@ -250,7 +274,7 @@ const DAYS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"
 const OPEN=9*60+30, CLOSE=2*60;
 const now=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Madrid"}));
 const di=(now.getDay()+6)%7, m=now.getHours()*60+now.getMinutes();
-document.getElementById("hours").innerHTML=DAYS.map((d,i)=>`<tr class="${i===di?'today':''}"><td>${d}</td><td>9:30 – 2:00</td></tr>`).join("");
+document.getElementById("hours").innerHTML=DAYS.map((d,i)=>`<tr class="${i===di?'today':''}"><td>${d}</td><td>9:30 – 2:00 h <span class="madr">(de la madrugada)</span></td></tr>`).join("");
 const open = m>=OPEN || m<CLOSE;
 document.getElementById("dot").classList.toggle("on",open);
 document.getElementById("status").textContent = open ? "Abierto ahora · cierra a las 2:00" : "Cerrado · abre hoy a las 9:30";
