@@ -137,20 +137,20 @@ header{
 .fondo-alt{background:var(--crema-2);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
 
 /* José */
-.jose-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;align-items:center}
+.jose-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;align-items:start}
 .jose-foto{
-  background:linear-gradient(160deg,var(--burdeos),var(--burdeos-2));
-  border-radius:20px;color:#f7ead9;
-  padding:44px 36px;min-height:340px;
-  display:flex;flex-direction:column;justify-content:flex-end;
+  border-radius:20px;overflow:hidden;position:relative;
   box-shadow:0 24px 48px -24px rgba(94,26,36,.45);
+  margin:0;
 }
-.jose-foto .inicial{
-  font-family:'Fraunces',serif;font-size:5.5rem;font-weight:700;
-  color:rgba(247,234,217,.28);line-height:1;margin-bottom:auto;
+.jose-foto img{display:block;width:100%;height:460px;object-fit:cover}
+.jose-foto figcaption{
+  position:absolute;inset:auto 0 0 0;
+  padding:56px 28px 24px;color:#f7ead9;
+  background:linear-gradient(transparent,rgba(43,16,20,.88));
 }
-.jose-foto h3{font-size:1.7rem;color:#fff;margin-bottom:6px}
-.jose-foto p{color:#ecd9c4;font-size:.95rem}
+.jose-foto h3{font-size:1.55rem;color:#fff;margin-bottom:4px}
+.jose-foto p{color:#ecd9c4;font-size:.93rem}
 .jose-texto p{color:var(--tinta-suave);margin-bottom:18px;font-size:1.02rem}
 .jose-texto p strong{color:var(--tinta)}
 .datos-bar{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
@@ -250,6 +250,28 @@ header{
 .info-linea a{color:var(--burdeos-2);font-weight:600;text-decoration:none}
 .info-linea a:hover{text-decoration:underline}
 
+/* Mapa */
+.mapa{
+  position:relative;margin-top:44px;border-radius:20px;overflow:hidden;
+  border:1px solid var(--linea);
+  box-shadow:0 24px 48px -28px rgba(94,26,36,.35);
+}
+.mapa iframe{
+  display:block;width:100%;height:380px;border:0;
+  filter:sepia(.35) saturate(.75) hue-rotate(-8deg) contrast(1.02);
+  transition:filter .4s ease;
+}
+.mapa:hover iframe{filter:none}
+.mapa-tarjeta{
+  position:absolute;left:20px;bottom:20px;max-width:320px;
+  background:rgba(255,253,248,.96);border:1px solid var(--linea);
+  border-radius:16px;padding:20px 22px;
+  box-shadow:0 16px 36px -16px rgba(43,33,24,.4);
+}
+.mapa-tarjeta b{font-family:'Fraunces',serif;font-size:1.15rem;color:var(--burdeos);display:block;margin-bottom:4px}
+.mapa-tarjeta p{font-size:.9rem;color:var(--tinta-suave);margin-bottom:14px}
+.mapa-tarjeta .btn{padding:9px 18px;font-size:.9rem}
+
 /* Pie */
 footer.pie{background:var(--burdeos);color:#ecd9c4;padding:52px 0 34px;margin-top:0}
 .pie-grid{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap;margin-bottom:36px}
@@ -278,6 +300,9 @@ footer.pie{background:var(--burdeos);color:#ecd9c4;padding:52px 0 34px;margin-to
   .hero-grid,.jose-grid,.opiniones-grid,.encargos,.visita-grid{grid-template-columns:1fr}
   .galeria{grid-template-columns:1fr}
   .galeria img{height:210px}
+  .jose-foto img{height:320px}
+  .mapa iframe{height:320px}
+  .mapa-tarjeta{left:14px;right:14px;bottom:14px;max-width:none}
   .carta{grid-template-columns:1fr}
   .hero{padding-top:112px}
   .encargos{padding:38px 26px}
@@ -354,11 +379,13 @@ footer.pie{background:var(--burdeos);color:#ecd9c4;padding:52px 0 34px;margin-to
       <p class="eyebrow">La casa</p>
       <h2>José, el alma de El Chozo</h2>
       <div class="jose-grid">
-        <div class="jose-foto">
-          <div class="inicial">J</div>
-          <h3>José</h3>
-          <p>Dueño y cocinero. Si la cocina está cerrada y tienes hambre, casi seguro que te prepara algo.</p>
-        </div>
+        <figure class="jose-foto">
+          <img src="img/barra.jpg" alt="La barra de El Chozo, con los botellines bien fríos y el aperitivo">
+          <figcaption>
+            <h3>José</h3>
+            <p>Dueño y cocinero. Si la cocina está cerrada y tienes hambre, casi seguro que te prepara algo.</p>
+          </figcaption>
+        </figure>
         <div class="jose-texto">
           <p>El Chozo es de esos bares que ya casi no quedan: <strong>pequeño, acogedor y con la cocina de verdad</strong>. José lo lleva todo, y se nota en el trato y en las raciones, que son de las grandes.</p>
           <p>Su cocina mezcla <strong>Galicia</strong> —pulpo a feira, bacalao a la gallega, callos, cocido por encargo— con el <strong>picapollo dominicano</strong> que le ha dado fama en el barrio. Y si vienes después del partido, los botellines están helados, como tiene que ser.</p>
@@ -603,6 +630,14 @@ footer.pie{background:var(--burdeos);color:#ecd9c4;padding:52px 0 34px;margin-to
           <tr data-dia="6"><td>Sábado</td><td>9:30 – 2:00</td></tr>
           <tr data-dia="0"><td>Domingo</td><td>9:30 – 2:00</td></tr>
         </table>
+      </div>
+      <div class="mapa">
+        <iframe title="Mapa de Bar Más El Chozo en Pozuelo de Alarcón" src="https://www.google.com/maps?q=Bar+M%C3%A1s+El+Chozo,+Calle+Sagunto+8,+28223+Pozuelo+de+Alarc%C3%B3n&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="mapa-tarjeta">
+          <b>Estamos aquí</b>
+          <p>Calle Sagunto, 8 · Pozuelo Pueblo. A 2 minutos de la parada de bus Sagunto–Cirilo Palomo.</p>
+          <a class="btn btn-burdeos" href="https://www.google.com/maps/dir/?api=1&destination=Bar+M%C3%A1s+El+Chozo,+Calle+Sagunto+8,+Pozuelo+de+Alarc%C3%B3n" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
       </div>
       <p class="nota-carta">Abrimos todos los días hasta las 2:00 de la madrugada.</p>
     </div>
