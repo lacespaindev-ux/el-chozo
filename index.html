@@ -180,15 +180,37 @@ header{
 }
 .filtro:hover{border-color:var(--burdeos-2);color:var(--burdeos)}
 .filtro.activo{background:var(--burdeos);border-color:var(--burdeos);color:#fff}
-.carta{display:grid;grid-template-columns:1fr 1fr;gap:8px 56px}
+.carta{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .plato{
-  display:flex;justify-content:space-between;gap:18px;
-  padding:18px 4px;border-bottom:1px dashed var(--linea);
-  align-items:baseline;
+  display:flex;gap:16px;align-items:flex-start;
+  background:var(--blanco);
+  border:1px solid var(--linea);
+  border-radius:18px;
+  padding:20px 22px;
+  box-shadow:0 10px 26px -20px rgba(94,26,36,.35);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+  position:relative;overflow:hidden;
 }
-.plato h3{font-size:1.12rem;font-weight:600;color:var(--tinta);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.plato p{font-size:.9rem;color:var(--tinta-suave);margin-top:3px;max-width:26rem}
-.plato .precio{font-family:'Fraunces',serif;font-weight:700;font-size:1.15rem;color:var(--burdeos);white-space:nowrap}
+.plato::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(var(--dorado),var(--burdeos-2));
+  opacity:0;transition:opacity .18s ease;
+}
+.plato:hover{transform:translateY(-3px);border-color:#d8c39a;box-shadow:0 20px 36px -22px rgba(94,26,36,.45)}
+.plato:hover::before{opacity:1}
+.plato .mini{
+  width:86px;height:86px;flex:none;object-fit:cover;
+  border-radius:14px;border:1px solid var(--linea);
+}
+.plato>div{flex:1;min-width:0}
+.plato h3{font-size:1.18rem;font-weight:600;color:var(--burdeos);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.plato p{font-size:.9rem;color:var(--tinta-suave);margin-top:4px}
+.plato .precio{
+  font-family:'Fraunces',serif;font-weight:700;font-size:1.08rem;
+  color:#fff;background:var(--burdeos);
+  padding:5px 13px;border-radius:999px;white-space:nowrap;
+  box-shadow:0 8px 16px -10px rgba(94,26,36,.7);
+}
 .sello{
   font-family:'Poppins',sans-serif;font-size:.68rem;font-weight:600;
   letter-spacing:.08em;text-transform:uppercase;
@@ -322,7 +344,9 @@ footer.pie{background:var(--burdeos);color:#ecd9c4;padding:52px 0 34px;margin-to
 @media (max-width:480px){
   .datos-bar{grid-template-columns:1fr}
   .hero-ctas .btn{flex:1;justify-content:center}
-  .plato{padding:16px 2px}
+  .plato{padding:16px}
+  .plato .mini{width:68px;height:68px}
+  .plato .precio{font-size:.98rem;padding:4px 11px}
 }
 </style>
 </head>
@@ -442,12 +466,12 @@ footer.pie{background:var(--burdeos);color:#ecd9c4;padding:52px 0 34px;margin-to
 
       <div class="carta" id="carta-lista">
         <article class="plato" data-cat="estrella">
-          <div><h3>Picapollo <span class="sello">El favorito</span></h3>
+          <img class="mini" src="img/picapollo.jpg" alt="Picapollo" loading="lazy"><div><h3>Picapollo <span class="sello">El favorito</span></h3>
           <p>Pollo frito dominicano con ensalada, arroz blanco y pasta con pimientos.</p></div>
           <span class="precio">9,50&nbsp;€</span>
         </article>
         <article class="plato" data-cat="galicia mar">
-          <div><h3>Pulpo a feira</h3>
+          <img class="mini" src="img/pulpo.jpg" alt="Pulpo a feira" loading="lazy"><div><h3>Pulpo a feira</h3>
           <p>Con su pimentón, aceite de oliva y sal gorda, como manda Galicia.</p></div>
           <span class="precio">14,50&nbsp;€</span>
         </article>
@@ -472,7 +496,7 @@ footer.pie{background:var(--burdeos);color:#ecd9c4;padding:52px 0 34px;margin-to
           <span class="precio">9,50&nbsp;€</span>
         </article>
         <article class="plato" data-cat="estrella">
-          <div><h3>Chuletón con patatas</h3>
+          <img class="mini" src="img/chuleton.jpg" alt="Chuletón con patatas" loading="lazy"><div><h3>Chuletón con patatas</h3>
           <p>A la brasa, troceado para compartir… o no.</p></div>
           <span class="precio">18,50&nbsp;€</span>
         </article>
@@ -487,7 +511,7 @@ footer.pie{background:var(--burdeos);color:#ecd9c4;padding:52px 0 34px;margin-to
           <span class="precio">17,50&nbsp;€</span>
         </article>
         <article class="plato" data-cat="mar picar">
-          <div><h3>Gambas al ajillo</h3>
+          <img class="mini" src="img/gambas.jpg" alt="Gambas al ajillo" loading="lazy"><div><h3>Gambas al ajillo</h3>
           <p>En cazuela de barro, con su guindilla y pan para mojar.</p></div>
           <span class="precio">10,50&nbsp;€</span>
         </article>
