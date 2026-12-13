@@ -734,6 +734,14 @@ const burger = document.getElementById('burger');
 const menu = document.getElementById('menu');
 burger.addEventListener('click', () => menu.classList.toggle('abierto'));
 menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('abierto')));
+// El menú móvil se cierra en cuanto se desliza la página
+let ultimoScroll = window.scrollY;
+window.addEventListener('scroll', () => {
+  if (Math.abs(window.scrollY - ultimoScroll) > 8) {
+    menu.classList.remove('abierto');
+    ultimoScroll = window.scrollY;
+  }
+}, { passive: true });
 
 // Filtros de la carta
 const filtros = document.querySelectorAll('.filtro');
