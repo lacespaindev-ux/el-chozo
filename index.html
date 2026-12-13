@@ -102,9 +102,13 @@ header{
   background:var(--blanco);
   border:1px solid var(--linea);
   border-radius:20px;
-  padding:34px 30px;
+  padding:0 30px 30px;
   box-shadow:0 24px 48px -24px rgba(94,26,36,.28);
   position:relative;overflow:hidden;
+}
+.plato-estrella img.foto{
+  display:block;width:calc(100% + 60px);max-width:none;
+  margin:0 -30px 24px;height:250px;object-fit:cover;
 }
 .plato-estrella::before{
   content:"";position:absolute;inset:0 0 auto 0;height:6px;
@@ -152,6 +156,18 @@ header{
 .dato{background:var(--blanco);border:1px solid var(--linea);border-radius:14px;padding:18px}
 .dato b{display:block;font-family:'Fraunces',serif;font-size:1.25rem;color:var(--burdeos);margin-bottom:4px}
 .dato span{font-size:.88rem;color:var(--tinta-suave)}
+
+/* Galería */
+.galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.galeria figure{
+  border-radius:18px;overflow:hidden;background:var(--blanco);
+  border:1px solid var(--linea);
+  box-shadow:0 18px 36px -22px rgba(94,26,36,.3);
+}
+.galeria img{display:block;width:100%;height:230px;object-fit:cover}
+.galeria figcaption{padding:16px 20px}
+.galeria figcaption b{font-family:'Fraunces',serif;font-size:1.08rem;color:var(--burdeos);display:block}
+.galeria figcaption span{font-size:.88rem;color:var(--tinta-suave)}
 
 /* Carta */
 .filtros{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
@@ -259,6 +275,8 @@ footer.pie{background:var(--burdeos);color:#ecd9c4;padding:52px 0 34px;margin-to
 /* ---------- Móvil ---------- */
 @media (max-width:860px){
   .hero-grid,.jose-grid,.opiniones-grid,.encargos,.visita-grid{grid-template-columns:1fr}
+  .galeria{grid-template-columns:1fr}
+  .galeria img{height:210px}
   .carta{grid-template-columns:1fr}
   .hero{padding-top:112px}
   .encargos{padding:38px 26px}
@@ -318,6 +336,7 @@ footer.pie{background:var(--burdeos);color:#ecd9c4;padding:52px 0 34px;margin-to
         </div>
       </div>
       <article class="plato-estrella">
+        <img class="foto" src="img/picapollo.jpg" alt="Ración de picapollo con ensalada, arroz y pasta con pimientos">
         <p class="etiqueta">El plato estrella</p>
         <h2>Picapollo</h2>
         <p>Pollo frito al estilo dominicano, crujiente por fuera y jugoso por dentro, con ensalada, arroz blanco y pasta con pimientos. Ración de las que no dejan hueco para el postre.</p>
@@ -350,6 +369,29 @@ footer.pie{background:var(--burdeos);color:#ecd9c4;padding:52px 0 34px;margin-to
             <div class="dato"><b>Para llevar</b><span>La comida de José, también en tu casa</span></div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galería -->
+  <section class="seccion" style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow">De la cocina</p>
+      <h2>Lo que sale de los fogones</h2>
+      <p class="intro">Raciones de las de compartir en el centro de la mesa, con el botellín bien frío al lado.</p>
+      <div class="galeria">
+        <figure>
+          <img src="img/pulpo.jpg" alt="Pulpo a feira con pimentón y patatas" loading="lazy">
+          <figcaption><b>Pulpo a feira</b><span>Galicia en estado puro, con su pimentón y sal gorda.</span></figcaption>
+        </figure>
+        <figure>
+          <img src="img/gambas.jpg" alt="Gambas al ajillo en cazuela de barro" loading="lazy">
+          <figcaption><b>Gambas al ajillo</b><span>En cazuela de barro, con pan para mojar.</span></figcaption>
+        </figure>
+        <figure>
+          <img src="img/chuleton.jpg" alt="Chuletón troceado con patatas y botellín frío" loading="lazy">
+          <figcaption><b>Chuletón con patatas</b><span>A la brasa y troceado para compartir.</span></figcaption>
+        </figure>
       </div>
     </div>
   </section>
